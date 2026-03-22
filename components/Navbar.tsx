@@ -1,7 +1,9 @@
+'use client'
 import React from 'react'
 
 import Link from "next/link";
 import Image from "next/image";
+import posthog from 'posthog-js';
 
 const Navbar = () => {
     return (
@@ -14,9 +16,9 @@ const Navbar = () => {
                 </Link>
 
                 <ul>
-                    <Link href="/">Home</Link>
-                    <Link href="/">Events</Link>
-                    <Link href="/">Create Events</Link>
+                    <Link href="/" onClick={() => posthog.capture('navbar_link_clicked', { link: 'Home' })}>Home</Link>
+                    <Link href="/" onClick={() => posthog.capture('navbar_link_clicked', { link: 'Events' })}>Events</Link>
+                    <Link href="/" onClick={() => posthog.capture('navbar_link_clicked', { link: 'Create Events' })}>Create Events</Link>
                 </ul>
             </nav>
         </header>
