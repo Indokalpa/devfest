@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import LightRays from "@/components/LightRays";
 import Navbar from "@/components/Navbar";
+import { PostHogProvider } from "./providers";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -55,7 +56,9 @@ export default function RootLayout({
             saturation={1}
         />
       </div>
-      {children}
+      <PostHogProvider>
+        {children}
+      </PostHogProvider>
       </body>
     </html>
   );
